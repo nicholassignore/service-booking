@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppContent from '@/components/AppContent.vue';
-import AppHeader from '@/components/AppHeader.vue';
+import Header from '@/components/Header.vue';
 import AppShell from '@/components/AppShell.vue';
 import { Toaster } from '@/components/ui/sonner';
 import type { BreadcrumbItem } from '@/types';
@@ -16,7 +16,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <AppShell variant="header">
-        <AppHeader :breadcrumbs="breadcrumbs" />
+        <Header :breadcrumbs="breadcrumbs" />
         <AppContent variant="header">
             <slot />
         </AppContent>
