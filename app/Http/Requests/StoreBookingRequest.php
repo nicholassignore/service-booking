@@ -28,8 +28,7 @@ class StoreBookingRequest extends FormRequest
             'scheduled_at' => ['required', 'date', 'after:now'],
             'notes' => ['nullable', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
-            'payment_method' => ['required', 'in:online,cash']
-
+            'payment_method' => ['required', 'in:online,cash'],
         ];
     }
 }
