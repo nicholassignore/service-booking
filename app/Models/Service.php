@@ -12,6 +12,13 @@ class Service extends Model
     /** @use HasFactory<ServiceFactory> */
     use HasFactory;
 
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);

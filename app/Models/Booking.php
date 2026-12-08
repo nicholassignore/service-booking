@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Database\Factories\BookingFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Fillable(['service_id', 'scheduled_at', 'address', 'notes', 'payment_method', 'price'])]
 class Booking extends Model
 {
     /** @use HasFactory<BookingFactory> */
