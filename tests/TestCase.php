@@ -13,4 +13,11 @@ abstract class TestCase extends BaseTestCase
             $this->markTestSkipped($message ?? "Fortify feature [{$feature}] is not enabled.");
         }
     }
+
+    protected function setUp(): void
+    {
+        parent::setUp();   // let Laravel set itself up first (app, database, ...)
+
+        $this->withoutVite();
+    }
 }
