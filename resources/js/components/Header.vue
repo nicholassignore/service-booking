@@ -3,7 +3,7 @@
 </script>
 
 <template>
-    <header class="flex flex-row full-width h-25 justify-between items-center py-6 mx-14 xl:mx-36">
+    <header class="flex flex-row full-width h-25 justify-between items-center py-6 mx-36">
         <button class=" flex flex-row items-center cursor-pointer gap-2">
             <svg xmlns="http://w3.org" viewBox="0 0 100 100" width="30" height="30">
               <path d="M50 0 C50 35, 65 50, 100 50 C65 50, 50 65, 50 100 C50 65, 35 50, 0 50 C35 50, 50 35, 50 0 Z" fill="currentColor"/>
