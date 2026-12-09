@@ -8,7 +8,7 @@
     <main class="mx-36 mt-24">
         <div class="flex flex-row w-full items-center">
             <div class="flex flex-col w-1/2">
-                <div class="inline px-3 py-2 border-1 rounded-full">
+                <div class="inline px-3 py-2 border rounded-full">
                     <p class="inline">
                         LOCAL HELP, RIGHT WHEN YOU NEED IT
                     </p>
@@ -23,7 +23,7 @@
                             <path d="m13 6 6 6-6 6" />
                         </svg>
                     </button>
-                    <button class="flex flex-row items-center cursor-pointer bg-white text-black  border-none border-2 border-b-gray-400 font-semibold rounded-full ml-8 px-7 py-5 hover:bg-secondary hover:text-white">
+                    <button class="flex flex-row items-center cursor-pointer bg-white text-black border-none outline outline-gray-400 font-semibold rounded-full ml-8 px-7 py-5 hover:bg-secondary hover:text-white">
                         Get a free quote
                     </button>
                 </div>
