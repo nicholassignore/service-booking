@@ -33,8 +33,9 @@
 
                 </div>
             </div>
-            <img alt="craftsman" src="../../../public/craftman_image.png" class="hidden xl:flex xl:w-1/3 xl:drop-shadow-xl xl:drop-shadow-gray-500 xl:rounded-3xl xl:ml-32"/>
+            <img alt="craftsman" src="../../../public/craftman_image.png" class="hidden xl:flex xl:w-1/3 xl:rounded-3xl xl:ml-32"/>
         </div>
+        <p class="mt-50">Coming soon</p>
     </main>
 
 </template>
