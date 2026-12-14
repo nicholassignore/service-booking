@@ -3,6 +3,7 @@
 use App\Models\Booking;
 use App\Models\Service;
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('a customer can book a service', function () {
     $customer = User::factory()->create();
@@ -34,4 +35,29 @@ test('a guest cannot book a service', function () {
     ])->assertRedirect(route('login'));
 
     expect(Booking::count())->toBe(0);
+});
+
+test('a customer only sees their own bookings', function () {
+    $customer = User::factory()->create();
+    $other = User::factory()->create();
+
+    Booking::factory()->count(2)->create(['customer_id' => $customer->id]);
+    Booking::factory()->create(['customer_id' => $other->id]);
+
+    $this->actingAs($customer)
+        ->get(route('bookings.index'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('bookings', 2)
+        );
+});
+
+test('a customer with no bookings sees an empty list', function () {
+    $customer = User::factory()->create();
+    Booking::factory()->create();
+
+    $this->actingAs($customer)
+        ->get(route('bookings.index'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('bookings', 0)
+        );
 });

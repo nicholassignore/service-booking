@@ -10,6 +10,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
     Route::get('bookings/create', [BookingController::class, 'create'])->name('bookings.create');
     Route::post('bookings', [BookingController::class, 'store'])->name('bookings.store');
+    Route::get('bookings', [BookingController::class, 'index'])->name('bookings.index');
 
     Route::middleware('can:access-admin')->group(function () {
         Route::inertia('admin/bookings', 'Admin/Bookings/Index')->name('admin.bookings.index');
