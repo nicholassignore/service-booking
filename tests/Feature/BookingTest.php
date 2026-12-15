@@ -61,3 +61,12 @@ test('a customer with no bookings sees an empty list', function () {
             ->has('bookings', 0)
         );
 });
+
+test('a customer can view their own booking', function () {
+    $customer = User::factory()->create();
+    $booking = Booking::factory()->create(['customer_id' => $customer->id]);
+
+    $this->actingAs($customer)
+        ->get(route('bookings.show', $booking))
+        ->assertOk();
+});

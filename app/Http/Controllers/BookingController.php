@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookingRequest;
+use App\Models\Booking;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -48,5 +50,17 @@ class BookingController extends Controller
         ]);
 
         return to_route('dashboard');
+    }
+
+    public function show(Booking $booking): Response
+    {
+        Gate::authorize('view', $booking);
+
+        $booking->load('service:id,name');
+
+        return Inertia::render('Bookings/Show',
+            [
+                'booking' => $booking,
+            ]);
     }
 }
