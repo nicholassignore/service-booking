@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, router } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import Heading from '@/components/Heading.vue';
-import { Badge } from '@/components/ui/badge';
+import InputError from '@/components/InputError.vue';
 import { formatDate, formatLabel, formatPrice } from '@/lib/format';
 import { index } from '@/routes/admin/bookings';
+import { update as updateStatus } from '@/routes/admin/bookings/status';
 import type { AdminBooking } from '@/types/booking';
 
 defineProps<{ bookings: AdminBooking[] }>();
@@ -11,6 +13,32 @@ defineProps<{ bookings: AdminBooking[] }>();
 defineOptions({
     layout: { breadcrumbs: [{ title: 'All bookings', href: index() }] },
 });
+
+const statuses = [
+    'pending',
+    'confirmed',
+    'in_progress',
+    'completed',
+    'cancelled',
+];
+const statusError = ref<string>();
+
+function changeStatus(booking: AdminBooking, event: Event) {
+    const select = event.target as HTMLSelectElement;
+    statusError.value = undefined;
+
+    router.patch(
+        updateStatus(booking.id),
+        { status: select.value },
+        {
+            preserveScroll: true,
+            onError: (errors) => {
+                statusError.value = errors.status;
+                select.value = booking.status;
+            },
+        },
+    );
+}
 </script>
 
 <template>
@@ -18,6 +46,8 @@ defineOptions({
 
     <div class="p-4">
         <Heading title="All bookings" />
+
+        <InputError class="mb-4" :message="statusError" />
 
         <p v-if="bookings.length === 0" class="text-muted-foreground">
             There are no bookings yet.
@@ -51,9 +81,20 @@ defineOptions({
                             </span>
                         </td>
                         <td class="p-3">
-                            <Badge variant="secondary">
-                                {{ formatLabel(booking.status) }}
-                            </Badge>
+                            <select
+                                :value="booking.status"
+                                :aria-label="`Status of booking ${booking.id}`"
+                                class="rounded-md border border-input bg-background px-2 py-1"
+                                @change="changeStatus(booking, $event)"
+                            >
+                                <option
+                                    v-for="status in statuses"
+                                    :key="status"
+                                    :value="status"
+                                >
+                                    {{ formatLabel(status) }}
+                                </option>
+                            </select>
                         </td>
                         <td class="p-3 text-right tabular-nums">
                             {{ formatPrice(booking.price) }}

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UpdateBookingStatusRequest;
 use App\Models\Booking;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -18,5 +20,13 @@ class BookingController extends Controller
         return Inertia::render('Admin/Bookings/Index', [
             'bookings' => $bookings,
         ]);
+    }
+
+    public function updateStatus(UpdateBookingStatusRequest $request, Booking $booking): RedirectResponse
+    {
+        $booking->status = $request->validated('status');
+        $booking->save();
+
+        return back();
     }
 }

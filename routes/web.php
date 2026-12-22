@@ -16,6 +16,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware('can:access-admin')->group(function () {
         Route::get('admin/bookings', [AdminBookingController::class, 'index'])->name('admin.bookings.index');
+        Route::patch('admin/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('admin.bookings.status.update');
     });
 });
 
