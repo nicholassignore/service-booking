@@ -49,3 +49,17 @@ test('an admin cannot send an invalid status', function () {
 
     expect($booking->fresh()->status)->toBe('pending');
 });
+
+test('an admin can assign a staff member to a booking', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $booking = Booking::factory()->create();
+    $staff = User::factory()->create(['role' => 'staff']);
+
+    $this->actingAs($admin)
+        ->patch(route('admin.bookings.staff.update', $booking), [
+            'assigned_staff_id' => $staff->id,
+        ])
+        ->assertRedirect();
+
+    expect($booking->fresh()->assigned_staff_id)->toBe($staff->id);
+});
