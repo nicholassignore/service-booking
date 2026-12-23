@@ -44,12 +44,12 @@ class BookingController extends Controller
         $validated = $request->validated();
         $service = Service::find($validated['service_id']);
 
-        $request->user()->bookings()->create([
+        $booking = $request->user()->bookings()->create([
             ...$validated,
             'price' => $service->price,
         ]);
 
-        return to_route('dashboard');
+        return to_route('bookings.show', $booking);
     }
 
     public function show(Booking $booking): Response
