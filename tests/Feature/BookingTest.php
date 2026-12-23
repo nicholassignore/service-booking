@@ -9,16 +9,17 @@ test('a customer can book a service', function () {
     $customer = User::factory()->create();
     $service = Service::factory()->create(['price' => 4500]);
 
-    $this->actingAs($customer)->post(route('bookings.store'), [
+    $respone = $this->actingAs($customer)->post(route('bookings.store'), [
         'service_id' => $service->id,
         'scheduled_at' => now()->addDay()->toDateTimeString(),
         'address' => 'Hauptstr. 5',
         'payment_method' => 'cash',
         'price' => 1,
-    ])->assertRedirect(route('dashboard'));
+    ]);
 
     $booking = Booking::sole();
 
+    $respone->assertRedirect(route('bookings.show', $booking));
     expect($booking->customer_id)->toBe($customer->id);
     expect($booking->price)->toBe(4500);
 });
