@@ -3,17 +3,17 @@ php artisan make:model Booking -mfs
 
 Die Spalten aus deiner Skizze, mit den Korrekturen von vorhin:
 
-Spalte	Art
-customer_id	Fremdschlüssel auf users
-service_id	Fremdschlüssel auf services
-assigned_staff_id	Fremdschlüssel auf users, darf leer sein
-scheduled_at	Datum mit Uhrzeit
-address	kurzer Text
-notes	langer Text, darf leer sein
-status	kurzer Text, Standard pending
-price	ganze Zahl
-payment_method	kurzer Text
-payment_status	kurzer Text, Standard unpaid
+Spalte Art
+customer_id Fremdschlüssel auf users
+service_id Fremdschlüssel auf services
+assigned_staff_id Fremdschlüssel auf users, darf leer sein
+scheduled_at Datum mit Uhrzeit
+address kurzer Text
+notes langer Text, darf leer sein
+status kurzer Text, Standard pending
+price ganze Zahl
+payment_method kurzer Text
+payment_status kurzer Text, Standard unpaid
 
 Drei Hinweise dazu:
 

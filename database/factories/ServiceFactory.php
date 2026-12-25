@@ -18,13 +18,13 @@ class ServiceFactory extends Factory
      */
     public function definition(): array
     {
-        $name = fake()->words(2, true);
+        $name = ucfirst(fake()->unique()->word());
 
         return [
             'name' => $name,
             'slug' => Str::slug($name),
             'description' => fake()->text(),
-            'price' => fake()->numberBetween(3000,15000),
+            'price' => fake()->numberBetween(3000, 15000),
             'is_active' => true,
         ];
     }

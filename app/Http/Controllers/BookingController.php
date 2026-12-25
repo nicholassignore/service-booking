@@ -42,7 +42,7 @@ class BookingController extends Controller
     public function store(StoreBookingRequest $request): RedirectResponse
     {
         $validated = $request->validated();
-        $service = Service::find($validated['service_id']);
+        $service = Service::findOrFail($request->integer('service_id'));
 
         $booking = $request->user()->bookings()->create([
             ...$validated,

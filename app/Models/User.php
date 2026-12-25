@@ -47,11 +47,13 @@ class User extends Authenticatable implements FilamentUser
         ];
     }
 
+    /** @return HasMany<Booking, $this> */
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class, 'customer_id');
     }
 
+    /** @return HasMany<Booking, $this> */
     public function assignedBookings(): HasMany
     {
         return $this->hasMany(Booking::class, 'assigned_staff_id');

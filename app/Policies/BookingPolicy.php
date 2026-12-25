@@ -4,11 +4,9 @@ namespace App\Policies;
 
 use App\Models\Booking;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class BookingPolicy
 {
-
     /**
      * Determine whether the user can view the model.
      */
@@ -16,6 +14,4 @@ class BookingPolicy
     {
         return $booking->customer_id === $user->id || $user->isAdmin();
     }
-
-
 }
